@@ -23,13 +23,18 @@ Skill folder: `.claude/skills/atelier/` (below, `<atelier>`). When a mode's file
 
 1. If the first word of the arguments is a mode name (`hallmark`, `impeccable`, `emil`, `hairline`), use that mode and pass the rest of the arguments to it as if its own command had been run. `/atelier impeccable audit src/` means Impeccable with `audit src/`.
 2. If the first word is an Impeccable command (`audit`, `critique`, `polish`, `layout`, `adapt`, `typeset`, `animate`, …), use Impeccable with those arguments.
-3. Otherwise pick from the request: a new page means `hallmark`; reviewing or fixing an existing UI means `impeccable`; how something moves or feels under the finger means `emil`; an isometric illustration or figure means `hairline`.
-4. Read the chosen mode's file in full before doing anything else, then follow it exactly as if it had been invoked directly. Load another mode's file only when the work actually reaches it.
-5. With no arguments and no request, reply with one short line listing the four modes and an example of each, and wait.
+3. Otherwise you decide, from the request, which modes the work needs: one, several or all four. Use every mode the work genuinely calls for and none it does not:
+   - a new site or page (portfolio, landing page, product page) → `hallmark` to build it, then `emil` for its interactions, then `impeccable` (`audit`, `adapt` at 390px, `polish`) before handing it back; add `hairline` when the page wants an illustration, a hero figure or a diagram of an object;
+   - reviewing, fixing or tightening an existing UI → `impeccable`, plus `emil` when the problem is motion or feel;
+   - how something moves or feels under the finger → `emil`;
+   - an isometric illustration or figure on its own → `hairline`.
+   Before starting, state in one line which modes you chose and why (e.g. "Using hallmark → hairline → emil → impeccable: new portfolio with a hero illustration."), so the user can redirect. Run them in the Full pass order below.
+4. Read each chosen mode's file in full when its step begins, then follow it exactly as if it had been invoked directly. Do not load a mode you did not choose.
+5. With no arguments and no request, ask in one short line what they want to make or fix, and wait.
 
 ## Full pass
 
-When the user asks for everything (`/atelier full <brief>`, "use all of them", "the full treatment"), run the modes in this order, each one's rules binding while it runs:
+Whenever more than one mode runs (chosen by you in step 3, or forced with `/atelier full <brief>`, which runs all four), run them in this order, skipping any not chosen, each one's rules binding while it runs:
 
 1. **hallmark**: build the page. Its Floor holds for the rest of the pass.
 2. **hairline**: draw any illustration the page needs as a Hairline figure and embed its HTML (an iframe or the inlined SVG and script).
