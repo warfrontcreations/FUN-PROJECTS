@@ -50,4 +50,4 @@ The spacing scale, the type scale, the easings and the durations are the scaffol
 
 ## After the file exists
 
-The pre-flight finds it on every later run (SKILL.md Step 0). From then on every pick defers to it, the variety rule inverts (pages share the system rather than differ), and a page that genuinely needs something else amends `design.md` with a `## Variants` section instead of overriding it locally.
+The pre-flight finds it on every later run (GUIDE.md Step 0). From then on every pick defers to it, the variety rule inverts (pages share the system rather than differ), and a page that genuinely needs something else amends `design.md` with a `## Variants` section instead of overriding it locally.

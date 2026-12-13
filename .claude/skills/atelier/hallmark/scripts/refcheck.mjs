@@ -31,7 +31,7 @@ const findings = [];
 const add = (level, file, line, rule, msg) => findings.push({ level, file: relative(ROOT, file), line, rule, msg });
 const lineAt = (src, i) => src.slice(0, i).split('\n').length;
 
-const SKILL = join(ROOT, 'SKILL.md');
+const SKILL = join(ROOT, 'GUIDE.md');
 const VERSION = (/^version:\s*([\d.]+)/m.exec(read(SKILL)) || [])[1];
 
 const gatesSrc = read(join(ROOT, 'references', 'gates.md'));
@@ -143,7 +143,7 @@ for (const f of MD) {
   }
   for (const m of src.matchAll(/\bStep (\d+(?:\.\d+)?)\b/g)) {
     const n = m[1];
-    if (n.includes('.') || Number(n) > 7) add('error', f, lineAt(src, m.index), 'step', `SKILL.md has no Step ${n} (steps run 0 to 7)`);
+    if (n.includes('.') || Number(n) > 7) add('error', f, lineAt(src, m.index), 'step', `GUIDE.md has no Step ${n} (steps run 0 to 7)`);
   }
 }
 
@@ -194,7 +194,7 @@ for (const f of TEXT) {
   }
 }
 const themeVersion = (/const VERSION = '([\d.]+)'/.exec(theme) || [])[1];
-if (themeVersion !== VERSION) add('error', join(ROOT, 'scripts', 'theme.mjs'), 1, 'version', `theme.mjs VERSION ${themeVersion} where SKILL.md says ${VERSION}`);
+if (themeVersion !== VERSION) add('error', join(ROOT, 'scripts', 'theme.mjs'), 1, 'version', `theme.mjs VERSION ${themeVersion} where GUIDE.md says ${VERSION}`);
 
 for (const f of MD) {
   const src = read(f);
@@ -253,14 +253,14 @@ for (const f of [...reach]) {
   if (!f.endsWith('.md')) continue;
   for (const m of read(f).matchAll(/([\w-]+)\/<[\w-]+>\.md/g)) for (const c of MD) if (basename(dirname(c)) === m[1]) reach.add(c);
 }
-for (const f of MD) if (!reach.has(f) && basename(f) !== 'README.md') add('warn', f, 1, 'orphan', 'no file reachable from SKILL.md names this file');
+for (const f of MD) if (!reach.has(f) && basename(f) !== 'README.md') add('warn', f, 1, 'orphan', 'no file reachable from GUIDE.md names this file');
 
 const skillBytes = Buffer.byteLength(read(SKILL));
 const front = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(SKILL, 'utf8'));
 const fm = front ? Object.fromEntries(front[1].split('\n').map((l) => /^([a-z-]+):\s*(.*)$/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]])) : {};
-if (!fm.name || !fm.description) add('error', SKILL, 1, 'frontmatter', 'SKILL.md needs name and description in its frontmatter, or installers find no skill');
+if (!fm.name || !fm.description) add('error', SKILL, 1, 'frontmatter', 'GUIDE.md needs name and description in its frontmatter, or installers find no skill');
 else if (!/^"(?:[^"\\]|\\.)*"$/.test(fm.description) || fm.description.length > 1026) add('error', SKILL, 2, 'frontmatter', 'the description must be one double-quoted line of 1,024 characters or fewer; an unquoted colon breaks strict YAML parsers');
-if (skillBytes > 19000) add('error', SKILL, 1, 'size', `SKILL.md is ${skillBytes} bytes; keep it at 19,000 or under so the 5,000 tokens a harness re-attaches after compaction still hold Step 7`);
+if (skillBytes > 19000) add('error', SKILL, 1, 'size', `GUIDE.md is ${skillBytes} bytes; keep it at 19,000 or under so the 5,000 tokens a harness re-attaches after compaction still hold Step 7`);
 
 for (const f of themeFiles) {
   const src = read(f);
@@ -344,7 +344,7 @@ if (existsSync(pkgFile)) {
   let pkg = null;
   try { pkg = JSON.parse(read(pkgFile)); } catch {}
   if (pkg && pkg.name === 'hallmark') {
-    if (pkg.version !== VERSION) add('error', pkgFile, 1, 'version', `package.json says ${pkg.version} where SKILL.md says ${VERSION}`);
+    if (pkg.version !== VERSION) add('error', pkgFile, 1, 'version', `package.json says ${pkg.version} where GUIDE.md says ${VERSION}`);
     const docs = ['README.md', 'ROADMAP.md', ...(existsSync(join(REPO, 'docs')) ? readdirSync(join(REPO, 'docs')).filter((n) => n.endsWith('.md')).map((n) => join('docs', n)) : [])].map((n) => join(REPO, n)).filter(existsSync);
     for (const f of docs) {
       const src = read(f);

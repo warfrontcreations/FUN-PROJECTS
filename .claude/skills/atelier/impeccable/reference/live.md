@@ -127,7 +127,7 @@ Output carries `file`, `insertLine`, `commentSyntax`, `styleMode`, `styleTag`, `
 
 ### 3. Load the action's reference
 
-For `impeccable` (freeform), use SKILL.md, [craft-floor.md](craft-floor.md), visitor mode, and Section 7's parameter budget/freeform bias (skip sub-command references). For any other action, read `reference/<action>.md` first; its MUST params layer onto Section 7.
+For `impeccable` (freeform), use GUIDE.md, [craft-floor.md](craft-floor.md), visitor mode, and Section 7's parameter budget/freeform bias (skip sub-command references). For any other action, read `reference/<action>.md` first; its MUST params layer onto Section 7.
 
 ### 4. Plan three variants: identity first, then mode, then axes
 

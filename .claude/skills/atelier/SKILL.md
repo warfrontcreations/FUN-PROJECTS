@@ -8,16 +8,16 @@ argument-hint: "[hallmark | impeccable <command> | emil | hairline <idea> | hair
 
 Four design skills under one name. Each lives in its own folder here, unchanged except for paths, and keeps its own rules. This file only routes.
 
-Skill folder: `.claude/skills/atelier/` (below, `<atelier>`). When a mode's file mentions `<skill-dir>`, the skill's own directory, or a relative path such as `scripts/…`, `references/…` or `examples/…`, resolve it inside that mode's folder.
+Skill folder: `.claude/skills/atelier/` (below, `<atelier>`). When a mode's file mentions `<skill-dir>`, the skill's own directory, or a relative path such as `scripts/…`, `references/…` or `examples/…`, resolve it inside that mode's folder. Each mode's main file is its `GUIDE.md` (its original `SKILL.md`, renamed so this bundle has one skill file); when a mode's files say `SKILL.md` or "this skill", they mean that mode's `GUIDE.md`.
 
 ## Modes
 
 | Mode | Folder | Read first | Use for |
 | --- | --- | --- | --- |
-| `hallmark` | `<atelier>/hallmark` | `hallmark/SKILL.md` | Building a new website, landing page or page from scratch so it looks designed, not generated. A redesign of an existing page only when the user says `hallmark` (e.g. `/atelier hallmark redesign path/to/page`). |
-| `impeccable` | `<atelier>/impeccable` | `impeccable/SKILL.md` | Senior design-director work on an existing frontend: `audit`, `critique`, `layout`, `polish`, `adapt` (mobile, 390px), `typeset`, `harden` and the rest of its commands. |
-| `emil` | `<atelier>/emil` | `emil/SKILL.md` | Motion and feel: spring physics, press and hover states, transitions, gestures, drag, popover origin, tooltip timing, the tactile details. |
-| `hairline` | `<atelier>/hairline` | `hairline/SKILL.md` | One interactive isometric line figure (1px strokes, answers the pointer), shipped as a single self-contained HTML file. `hairline adopt <file.svg>` turns an existing SVG into one: read `hairline/adopt.md`, which hands off to `hairline/SKILL.md`. |
+| `hallmark` | `<atelier>/hallmark` | `hallmark/GUIDE.md` | Building a new website, landing page or page from scratch so it looks designed, not generated. A redesign of an existing page only when the user says `hallmark` (e.g. `/atelier hallmark redesign path/to/page`). |
+| `impeccable` | `<atelier>/impeccable` | `impeccable/GUIDE.md` | Senior design-director work on an existing frontend: `audit`, `critique`, `layout`, `polish`, `adapt` (mobile, 390px), `typeset`, `harden` and the rest of its commands. |
+| `emil` | `<atelier>/emil` | `emil/GUIDE.md` | Motion and feel: spring physics, press and hover states, transitions, gestures, drag, popover origin, tooltip timing, the tactile details. |
+| `hairline` | `<atelier>/hairline` | `hairline/GUIDE.md` | One interactive isometric line figure (1px strokes, answers the pointer), shipped as a single self-contained HTML file. `hairline adopt <file.svg>` turns an existing SVG into one: read `hairline/adopt.md`, which hands off to `hairline/GUIDE.md`. |
 
 ## Routing
 

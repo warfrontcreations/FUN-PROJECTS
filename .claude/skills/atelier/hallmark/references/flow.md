@@ -102,7 +102,7 @@ Fires only when `TOGETHER_API_KEY` is set. After the Picks block, load `comp.md`
 
 ## Harnesses
 
-Hallmark is tuned for Claude Code, Codex CLI and OpenCode. This section tunes execution, never standards: the Floor, the gates, the stamp, `tokens.css` and the log are identical everywhere; on any conflict SKILL.md wins.
+Hallmark is tuned for Claude Code, Codex CLI and OpenCode. This section tunes execution, never standards: the Floor, the gates, the stamp, `tokens.css` and the log are identical everywhere; on any conflict GUIDE.md wins.
 
 | Lever | Claude Code | Codex CLI | OpenCode |
 | --- | --- | --- | --- |

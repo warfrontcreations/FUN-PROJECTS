@@ -8,7 +8,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_ROOT = path.dirname(HERE);
 const HOME = homedir();
 
-const PAYLOAD = ["SKILL.md", "LICENSE", "references", "scripts", "agents"];
+const PAYLOAD = ["GUIDE.md", "LICENSE", "references", "scripts", "agents"];
 
 const TARGETS = {
   claude: {
